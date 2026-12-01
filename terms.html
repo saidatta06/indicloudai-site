@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://antahpragna-api.onrender.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of use | IndiCloudAI</title>
 <meta name="description" content="Terms of use for indicloudai.in.">
@@ -16,36 +18,34 @@
 <meta property="og:url" content="https://indicloudai.in/terms.html">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="prog" aria-hidden="true"></div>
 <header><div class="wrap"><a class="logo" href="index.html"><img class="lm" src="logo-mark.png" alt="" width="53" height="34"><span class="wm">IndiCloud<i>AI</i></span></a><nav aria-label="Main"><a href="index.html">Home</a><a href="products.html">Product</a><a href="playground.html">Playground</a><a href="technology.html">Technology</a><a href="security.html">Security</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><button id="theme" class="tbtn" type="button" aria-label="Switch light or dark theme">◐</button></div></header>
 <main id="main">
-<div class="wrap doc ph"><h1>Terms of use</h1><p class="m">Last updated: November 2026</p>
+<div class="wrap doc ph"><h1>Terms of use</h1><p class="m">Last updated: 1 December 2026</p>
 <h2>Using this website</h2><p>By using indicloudai.in you agree to these terms. The site is provided for general information about IndiCloudAI and its products.</p>
+<h2>The playground and API preview</h2><p>The <a href="playground.html">playground</a> is a free preview, provided as is, for trying the model on individual messages. Please:</p><ul><li>submit only text you are allowed to share, and avoid other people’s personal information;</li><li>do not use it for automated or bulk requests, load testing, or attempts to break or overload the service. Requests are rate-limited, and we may block abusive use;</li><li>do not build a product on the preview API. It can change, go offline or be rate-limited without notice. <a href="contact.html">Contact us</a> for a pilot instead.</li></ul>
+<h2>Scam verdicts are guidance, not a guarantee</h2><p>Antahpragna and the playground estimate how likely a message is to be a scam. They can miss a scam or warn about a genuine message, as our <a href="model-card.html">model card</a> explains. Do not rely on a verdict alone. Confirm any request for money, codes or logins with the bank or company through their official app or a number you already trust. To report cyber fraud in India, call 1930 or visit cybercrime.gov.in. The app has its own <a href="antahpragna/privacy.html">privacy policy</a>.</p>
 <h2>Intellectual property</h2><p>The content, design, name and logo on this site belong to IndiCloudAI unless stated otherwise. You may link to the site but may not copy or reuse its content without permission.</p>
 <h2>No warranty</h2><p>We work to keep the information accurate, but it is provided as is. Product descriptions and figures may change as our products develop.</p>
-<h2>Limitation of liability</h2><p>To the extent permitted by law, IndiCloudAI is not liable for losses arising from use of this website.</p>
+<h2>Limitation of liability</h2><p>To the extent permitted by law, IndiCloudAI is not liable for losses arising from use of this website, the playground, or decisions made on the basis of a scam verdict.</p>
 <h2>Governing law</h2><p>These terms are governed by the laws of India. Courts in India have jurisdiction.</p>
 <h2>Contact</h2><p><a href="mailto:dev@indicloudai.in">dev@indicloudai.in</a></p></div>
 </main>
 <footer><div class="wrap">
 <div class="fg">
-<div><a class="ft-logo" href="index.html"><img src="logo.png" alt="IndiCloudAI: Innovation, Cloud, Intelligence" width="152" height="124"></a><p>Domain-expert AI built and hosted in India.</p></div>
+<div><a class="ft-logo" href="index.html"><img src="logo.png" alt="IndiCloudAI: Innovation, Cloud, Intelligence" width="152" height="124"></a><p>Domain-expert AI built in India.</p></div>
 <div><h3>Company</h3><a href="about.html">About</a><a href="products.html">Product</a><a href="technology.html">Technology</a><a href="security.html">Security</a></div>
 <div><h3>Resources</h3><a href="model-card.html">Model card</a><a href="brand.html">Brand kit</a></div>
-<div><h3>Legal</h3><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
+<div><h3>Legal</h3><a href="privacy.html">Privacy policy</a><a href="antahpragna/privacy.html">App privacy policy</a><a href="terms.html">Terms of use</a></div>
 <div><h3>Connect</h3><a href="mailto:dev@indicloudai.in">dev@indicloudai.in</a><a href="https://www.linkedin.com/company/indicloudai/" rel="noopener" target="_blank">Follow us on LinkedIn</a><span class="addr" data-addr hidden></span></div>
 </div>
 <div class="fb">© <span id="y">2026</span> IndiCloudAI. All rights reserved.</div>
 </div></footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 <button id="totop" class="totop" type="button" aria-label="Back to top">↑</button>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="config.js"></script><script src="site.js" defer></script>
