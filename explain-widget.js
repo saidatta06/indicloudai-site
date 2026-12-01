@@ -4,15 +4,15 @@
 (function () {
   "use strict";
   var CSS = [
-    ".aex{--aex-teal:#0f9d8a;--aex-saf:#f59e0b;--aex-bg:rgba(15,157,138,.07);--aex-line:rgba(120,130,140,.28);--aex-mut:#5b6670;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit}",
-    "@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .aex{--aex-mut:#9aa7b2;--aex-bg:rgba(45,212,191,.08)}}",
-    ":root[data-theme=dark] .aex{--aex-mut:#9aa7b2;--aex-bg:rgba(45,212,191,.08)}",
+    ".aex{--aex-teal:#146fac;--aex-saf:#d9570b;--aex-bg:rgba(20,111,172,.06);--aex-line:rgba(110,125,160,.32);--aex-mut:#44527a;font:inherit;font-size:1rem;line-height:1.55;color:inherit}",
+    "@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .aex{--aex-teal:#7bbcf0;--aex-saf:#ff8a3d;--aex-mut:#a8b5d1;--aex-bg:rgba(123,188,240,.08)}}",
+    ":root[data-theme=dark] .aex{--aex-teal:#7bbcf0;--aex-saf:#ff8a3d;--aex-mut:#a8b5d1;--aex-bg:rgba(123,188,240,.08)}",
     ".aex h3{margin:0 0 .5rem;font-size:1rem}",
     ".aex-msg{padding:.9rem 1rem;border:1px solid var(--aex-line);border-radius:14px;background:var(--aex-bg);white-space:pre-wrap;word-break:break-word}",
-    ".aex-seg-trigger{background:rgba(245,158,11,.38);border-radius:4px;box-shadow:0 0 0 2px rgba(245,158,11,.38)}",
-    ".aex-seg-contributes{background:rgba(245,158,11,.16);border-radius:4px;box-shadow:0 0 0 2px rgba(245,158,11,.16)}",
+    ".aex-seg-trigger{background:rgba(217,87,11,.22);border-radius:3px;box-shadow:0 0 0 2px rgba(217,87,11,.22)}",
+    ".aex-seg-contributes{background:rgba(217,87,11,.09);border-radius:3px;box-shadow:0 0 0 2px rgba(217,87,11,.09)}",
     ".aex-sig{border-bottom:2px solid var(--aex-teal);font-weight:600}",
-    ".aex-sig-link_imitates{border-bottom-color:#d93025}",
+    ".aex-sig-link_imitates{border-bottom-color:var(--aex-saf)}",
     ".aex-legend,.aex-note{margin:.6rem 0 0;color:var(--aex-mut);font-size:.85rem}",
     ".aex-legend i{display:inline-block;width:.9em;height:.9em;border-radius:3px;vertical-align:-.1em;margin-right:.3em}",
     ".aex-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0 0;padding:0;list-style:none}",
@@ -80,7 +80,7 @@
     var root = el("div", "aex"); if (!(opts && opts.hideTitle)) root.appendChild(el("h3", "", t.title));
     root.appendChild(highlighted(text, data));
     var lg = el("p", "aex-legend");
-    [["rgba(245,158,11,.38)", t.main], ["rgba(245,158,11,.16)", t.adds]].forEach(function (x) {
+    [["rgba(217,87,11,.22)", t.main], ["rgba(217,87,11,.09)", t.adds]].forEach(function (x) {
       var i = el("i"); i.style.background = x[0]; lg.appendChild(i); lg.appendChild(document.createTextNode(x[1] + "  \u00a0 "));
     });
     lg.appendChild(document.createTextNode(t.legend));
