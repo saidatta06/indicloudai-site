@@ -2,11 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://antahpragna-api.onrender.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Technology — Domain-expert small language models | IndiCloudAI</title>
-<meta name="description" content="How IndiCloudAI builds, tests and deploys compact domain language models that run on the device.">
+<meta name="description" content="How IndiCloudAI builds, tests and deploys compact domain language models on-device and in Indian cloud regions.">
 <link rel="canonical" href="https://indicloudai.in/technology.html">
 <meta property="og:image" content="https://indicloudai.in/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -14,12 +12,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IndiCloudAI">
 <meta property="og:title" content="Technology — Domain-expert small language models | IndiCloudAI">
-<meta property="og:description" content="How IndiCloudAI builds, tests and deploys compact domain language models that run on the device.">
+<meta property="og:description" content="How IndiCloudAI builds, tests and deploys compact domain language models on-device and in Indian cloud regions.">
 <meta property="og:url" content="https://indicloudai.in/technology.html">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script src="theme.js"></script>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,68 +32,63 @@
 <div class="scroll"><table><thead><tr><th></th><th scope="col">General-purpose LLM</th><th scope="col">IndiCloudAI domain SLM</th></tr></thead><tbody>
 <tr><th scope="row">Training data</th><td>Broad internet text</td><td>Curated, domain-specific data</td></tr>
 <tr><th scope="row">Reliability</th><td>Can produce confident, unsupported answers</td><td>Constrained to one task, with measurable accuracy</td></tr>
-<tr><th scope="row">Where it runs</th><td>Large remote infrastructure</td><td>On the phone, offline (55.4M parameters, about 222 MB)</td></tr>
-<tr><th scope="row">Data exposure</th><td>Prompts often leave the country</td><td>Messages never leave the phone</td></tr></tbody></table></div></div></section>
+<tr><th scope="row">Where it runs</th><td>Large remote infrastructure</td><td>On the device or in an Indian data centre</td></tr>
+<tr><th scope="row">Data exposure</th><td>Prompts often leave the country</td><td>Data stays where it is created</td></tr></tbody></table></div></div></section>
 <section><div class="wrap"><h2 class="h">Our model pipeline</h2>
 <ol class="steps"><li><strong>Start with an Indic teacher</strong><span>A multilingual model that understands Indian languages.</span></li>
 <li><strong>Distil to a student</strong><span>Knowledge distillation with temperature scaling and a combined KL and cross-entropy loss.</span></li>
-<li><strong>Export to ONNX</strong><span>A portable format that runs on the phone’s CPU with ONNX Runtime, and on our preview server.</span></li>
-<li><strong>Fine-tune against false alarms</strong><span>Version 10 retrained the transformer layers and classifier (4.95M parameters) on genuine e-mails, receipts, long and mixed-language messages, while keeping the multilingual vocabulary frozen.</span></li>
-<li><strong>Test before release</strong><span>About 58,000 held-out test messages and 119 hand-written cases in 13 languages, run through the app’s full decision. The app and the server must give identical answers on a fixed test set.</span></li></ol></div></section>
+<li><strong>Export to ONNX</strong><span>A portable format that runs on Android and on servers, with hardware acceleration where available.</span></li>
+<li><strong>Test before release</strong><span>A 138-case suite exposes blind spots before users do.</span></li></ol></div></section>
 <section class="t"><div class="wrap"><h2 class="h">How testing shapes the model</h2>
-<p>In November 2026 the earlier model (v5d) warned about a genuine “new sign-in” e-mail. Testing showed why: the model has 31 scam classes out of 43, so when it was unsure its scam probabilities added up to about 0.72, just above the 0.70 scam threshold. A confused model was raising alarms. Long genuine paragraphs and normal work e-mail, which it had never seen, were the worst cases.</p>
-<p>Version 10 was retrained on those message types. Pop-up warnings on genuine real e-mails fell from 14.7% to 1.2%, and on mixed-language messages from 10.8% to 0.03%, while 99.3% of held-out scams still get a warning. Hindi and Bengali link-free scams remain the weakest area (75% and 81% warned). The <a href="model-card.html">model card</a> has the full results. We publish this because honest evaluation is part of building a reliable domain model.</p></div></section>
+<p>Our pre-release suite found weak spots in tech-support, delivery and minority-language scam patterns, and a tendency to misclassify KYC scams. We also found false positives from system notifications and fixed them with a package-name whitelist. We publish this because honest evaluation is part of building a reliable domain model.</p></div></section>
 <section><div class="wrap"><h2 class="h">Cloud architecture</h2>
-<p>Our models run on-device, so the app needs no cloud at all. The table shows what runs where today, and what we plan. We use open formats such as ONNX so the same model runs on the phone and on any server.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Workload</th><th scope="col">Today</th><th scope="col">Planned</th></tr></thead><tbody>
-<tr><th scope="row">Scam checks for app users</th><td>On the phone, offline. No server involved</td><td>Unchanged</td></tr>
-<tr><th scope="row">Web playground preview</th><td>A cloud server in Singapore</td><td>An Indian cloud region</td></tr>
-<tr><th scope="row">Training and evaluation</th><td>Our own machines, on synthetic messages and public datasets. No user messages</td><td>Larger GPU runs, with the same rule: no user messages without consent</td></tr>
-<tr><th scope="row">Builds and tests</th><td>Automated: unit tests on every change, the app built in CI, the live service re-tested after every deployment and every night</td><td>Unchanged</td></tr>
-<tr><th scope="row">Hosted inference for partners</th><td>Not offered yet</td><td>In an Indian region, for enterprise and partner use</td></tr></tbody></table></div>
-<p class="m" style="margin-top:1rem">Candidate regions include AWS Mumbai and Hyderabad, Azure Central India and South India, and Google Cloud Mumbai and Delhi.</p></div></section>
+<p>Our models run on-device. Cloud is used for training, data preparation, evaluation and, as we add business customers, hosted APIs and dashboards. We design for any major provider by using containers and open model formats such as ONNX, and we deploy in Indian regions so data stays in the country.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Workload</th><th scope="col">Purpose</th></tr></thead><tbody>
+<tr><th scope="row">GPU compute</th><td>Model training, distillation and evaluation runs</td></tr>
+<tr><th scope="row">Encrypted object storage</th><td>Curated datasets and model artefacts, kept in India</td></tr>
+<tr><th scope="row">Containers and CI/CD</th><td>Reproducible builds, automated tests and model releases</td></tr>
+<tr><th scope="row">Managed identity</th><td>Least-privilege access and MFA across environments</td></tr>
+<tr><th scope="row">Hosted inference and APIs</th><td>Planned offering for enterprise and partner use</td></tr>
+<tr><th scope="row">Monitoring</th><td>Model performance, drift and security alerts</td></tr></tbody></table></div>
+<p class="m" style="margin-top:1rem">Target regions include AWS Mumbai and Hyderabad, Azure Central India and South India, and Google Cloud Mumbai and Delhi.</p></div></section>
 <section><div class="wrap two"><div><span class="st next">Preview</span><h2 class="h">API and playground.</h2>
-<p>The model is available through a REST API, and the <a href="playground.html">playground</a> uses it so you can try messages yourself. It runs the same model and the same rules as the app. For now the preview runs on a demo server outside India (currently Singapore), on a free plan: the first request after a quiet period can take up to a minute while it wakes up. We plan to move it to an Indian cloud region.</p>
+<p>The model is available through a REST API, and the <a href="playground.html">playground</a> uses it so you can try messages yourself. For now the preview runs on a demo server outside India (currently Singapore). We plan to move it to an Indian cloud region.</p>
 <p>Our service does not store submitted text. See the <a href="model-card.html">model card</a> for what the model is and where it falls short.</p></div>
 <div><pre class="code" aria-label="Example API request and response"><span class="c"># Example format. Values are illustrative.</span>
 <span class="k">POST</span> /v1/classify
 {
   <span class="s">"text"</span>: <span class="s">"Your KYC expires today. Update now."</span>,
-  <span class="s">"lang"</span>: <span class="s">"en"</span>
+  <span class="s">"top_k"</span>: <span class="s">5</span>
 }
 
 <span class="c"># Response (shortened)</span>
 {
   <span class="s">"label"</span>: <span class="s">"kyc_fraud"</span>,
-  <span class="s">"risk_score"</span>: <span class="s">0.93</span>,
-  <span class="s">"answer"</span>: {
-    <span class="s">"tier"</span>: <span class="s">"scam"</span>,
-    <span class="s">"headline"</span>: <span class="s">"…"</span>,
-    <span class="s">"what_to_do"</span>: [ <span class="s">"…"</span> ]
-  },
-  <span class="s">"model"</span>: <span class="s">"antahpragna-student-v10"</span>
+  <span class="s">"confidence"</span>: <span class="s">0.97</span>,
+  <span class="s">"verdict"</span>: { <span class="s">"level"</span>: <span class="s">"scam"</span> },
+  <span class="s">"latency_ms"</span>: <span class="s">18</span>
 }</pre></div></div></section>
 <section class="band"><div class="wrap"><h2>Work with IndiCloudAI</h2><p>Pilots, partnerships, research collaborations and investor enquiries are welcome.</p><div class="btns"><a class="btn" href="contact.html">Contact us</a></div></div></section>
 <section><div class="wrap"><h2 class="h">Safeguards around the model.</h2><ul class="prin">
 <li><strong>Checks every sentence</strong>Long or padded messages are also scored in parts, so harmless text around a scam cannot hide it.</li>
 <li><strong>Text clean-up</strong>Invisible characters, look-alike letters, spaced-out words and ALL CAPS are normalised before scoring.</li>
-<li><strong>Fake-link check</strong>Links are compared with 169 official web addresses of 66 banks, government services and brands, so a look-alike address such as a fake bank site is called out.</li>
+<li><strong>Fake-link check</strong>Links are compared with about 150 official domains, so a look-alike address such as a fake bank site is called out.</li>
 <li><strong>Clear answers</strong>Five risk levels, the reasons, the riskiest sentence and next steps, in English and Hindi.</li>
 <li><strong>Honest reliability</strong>Each answer says how often that kind of result was right in our tests, per scam type.</li>
-<li><strong>Regression gate</strong>Messages that once fooled the model are kept as test cases. The live service is checked against them after every deployment and every night, and a new model ships only if it passes.</li>
-<li><strong>Harmless-pattern checks</strong>Ordinary bank debit alerts and “never share your OTP” reminders are recognised in 13 languages, but only when they contain no link, phone number, pressure or request.</li></ul>
-<p class="note">These safeguards run in both the Android app and the web playground, with the same model (v10) and the same rules.</p></div></section>
+<li><strong>Learning loop</strong>Optional user feedback is reviewed every week, and a new model is released only if it passes a regression gate.</li></ul>
+<p class="note">These safeguards run in the web playground (model v5d) and are being rolled into the app.</p></div></section>
 </main>
 <footer><div class="wrap">
 <div class="fg">
-<div><a class="ft-logo" href="index.html"><img src="logo.png" alt="IndiCloudAI: Innovation, Cloud, Intelligence" width="152" height="124"></a><p>Domain-expert AI built in India.</p></div>
+<div><a class="ft-logo" href="index.html"><img src="logo.png" alt="IndiCloudAI: Innovation, Cloud, Intelligence" width="152" height="124"></a><p>Domain-expert AI built and hosted in India.</p></div>
 <div><h3>Company</h3><a href="about.html">About</a><a href="products.html">Product</a><a href="technology.html">Technology</a><a href="security.html">Security</a></div>
 <div><h3>Resources</h3><a href="model-card.html">Model card</a><a href="brand.html">Brand kit</a></div>
-<div><h3>Legal</h3><a href="privacy.html">Privacy policy</a><a href="antahpragna/privacy.html">App privacy policy</a><a href="terms.html">Terms of use</a></div>
+<div><h3>Legal</h3><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
 <div><h3>Connect</h3><a href="mailto:dev@indicloudai.in">dev@indicloudai.in</a><a href="https://www.linkedin.com/company/indicloudai/" rel="noopener" target="_blank">Follow us on LinkedIn</a><span class="addr" data-addr hidden></span></div>
 </div>
 <div class="fb">© <span id="y">2026</span> IndiCloudAI. All rights reserved.</div>
 </div></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 <button id="totop" class="totop" type="button" aria-label="Back to top">↑</button>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="config.js"></script><script src="site.js" defer></script>

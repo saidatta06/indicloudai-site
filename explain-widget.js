@@ -4,23 +4,21 @@
 (function () {
   "use strict";
   var CSS = [
-    ".aex{--aex-teal:#0f9d8a;--aex-saf:#f59e0b;--aex-bg:rgba(15,157,138,.07);--aex-line:rgba(120,130,140,.28);--aex-mut:#5b6670;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit}",
-    "@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .aex{--aex-mut:#9aa7b2;--aex-bg:rgba(45,212,191,.08)}}",
-    ":root[data-theme=dark] .aex{--aex-mut:#9aa7b2;--aex-bg:rgba(45,212,191,.08)}",
+    ".aex{--aex-teal:#0f9d8a;--aex-saf:#f59e0b;--aex-bg:rgba(15,157,138,.07);--aex-line:rgba(120,130,140,.28);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit}",
     ".aex h3{margin:0 0 .5rem;font-size:1rem}",
     ".aex-msg{padding:.9rem 1rem;border:1px solid var(--aex-line);border-radius:14px;background:var(--aex-bg);white-space:pre-wrap;word-break:break-word}",
     ".aex-seg-trigger{background:rgba(245,158,11,.38);border-radius:4px;box-shadow:0 0 0 2px rgba(245,158,11,.38)}",
     ".aex-seg-contributes{background:rgba(245,158,11,.16);border-radius:4px;box-shadow:0 0 0 2px rgba(245,158,11,.16)}",
     ".aex-sig{border-bottom:2px solid var(--aex-teal);font-weight:600}",
     ".aex-sig-link_imitates{border-bottom-color:#d93025}",
-    ".aex-legend,.aex-note{margin:.6rem 0 0;color:var(--aex-mut);font-size:.85rem}",
+    ".aex-legend,.aex-note{margin:.6rem 0 0;opacity:.78;font-size:.85rem}",
     ".aex-legend i{display:inline-block;width:.9em;height:.9em;border-radius:3px;vertical-align:-.1em;margin-right:.3em}",
     ".aex-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0 0;padding:0;list-style:none}",
     ".aex-chips li{padding:.2rem .65rem;border:1px solid var(--aex-teal);border-radius:999px;font-size:.85rem}",
     ".aex-list{margin:.9rem 0 0;padding:0;list-style:none;display:grid;gap:.55rem}",
     ".aex-list li{padding:.6rem .8rem;border:1px solid var(--aex-line);border-radius:12px}",
-    ".aex-list b{display:block;font-size:.8rem;color:var(--aex-mut);font-weight:600;margin-bottom:.15rem}",
-    ".aex-list .t{color:var(--aex-saf)}",
+    ".aex-list b{display:block;font-size:.8rem;opacity:.78;font-weight:600;margin-bottom:.15rem}",
+    ".aex-list .t{opacity:1;color:var(--aex-saf)}",
     ".aex-bar{height:6px;border-radius:3px;background:var(--aex-line);margin-top:.4rem;overflow:hidden}",
     ".aex-bar span{display:block;height:100%;background:var(--aex-saf)}",
     ".aex-err{padding:.7rem .9rem;border:1px solid #d93025;border-radius:12px}"
@@ -29,7 +27,6 @@
   var TXT = {
     en: { title: "Why this result", main: "Main trigger", adds: "Adds to the risk", fine: "Not a concern", working: "Working out why\u2026",
           legend: "Underlined words are warning signs; hover or tap one to see why.", quiet: "The model sees almost no scam signal in this message as a whole, so nothing is highlighted as a trigger.",
-          ruleLink: "The risk score was raised because a link in the message imitates a known brand\u2019s website (underlined in red), even though the wording alone looks ordinary.", ruleEasy: "The risk score was raised because the message promises easy or guaranteed money, a common sign of scams.",
           guardTx: "This looks like a normal bank transaction alert with no links, phone numbers or pressure, so nothing is flagged.", guardAdv: "This is a safety reminder with no links, phone numbers or demands, so nothing is flagged.",
           partial: "The message was long, so only the first sentences were examined.", disclaimer: "This explains the model\u2019s score; it is not proof. When in doubt, check with the sender through a number you already trust.",
           drop: function (n) { return "Without this sentence the scam score falls by " + n + " points."; }, alone: function (n) { return "On its own this sentence scores " + n + "% scam-like."; },
@@ -37,7 +34,6 @@
           down: "Could not reach the demo server. If it was asleep, wait a minute and try again." },
     hi: { title: "यह नतीजा क्यों", main: "मुख्य कारण", adds: "जोखिम बढ़ाता है", fine: "चिंता की बात नहीं", working: "कारण खोजे जा रहे हैं\u2026",
           legend: "रेखांकित शब्द चेतावनी के संकेत हैं; कारण देखने के लिए उन पर टैप करें।", quiet: "मॉडल को इस संदेश में कुल मिलाकर लगभग कोई धोखे का संकेत नहीं दिखता, इसलिए कुछ भी मुख्य कारण के रूप में चिह्नित नहीं है।",
-          ruleLink: "जोखिम स्कोर बढ़ाया गया क्योंकि संदेश का एक लिंक किसी जानी-मानी कंपनी की वेबसाइट की नकल करता है (लाल रेखा से चिह्नित), भले ही शब्द सामान्य लगें।", ruleEasy: "जोखिम स्कोर बढ़ाया गया क्योंकि संदेश आसान या गारंटीड कमाई का वादा करता है, जो धोखे का आम संकेत है।",
           guardTx: "यह एक सामान्य बैंक लेनदेन संदेश जैसा दिखता है, जिसमें कोई लिंक, फ़ोन नंबर या दबाव नहीं है, इसलिए कुछ भी चिह्नित नहीं किया गया।", guardAdv: "यह धोखाधड़ी से बचाव की सलाह जैसा संदेश है, जिसमें कोई लिंक, फ़ोन नंबर या माँग नहीं है, इसलिए कुछ भी चिह्नित नहीं किया गया।",
           partial: "संदेश लंबा था, इसलिए केवल शुरुआती वाक्यों की जाँच की गई।", disclaimer: "यह मॉडल के स्कोर की व्याख्या है, कोई प्रमाण नहीं। संदेह होने पर भेजने वाले से किसी ऐसे नंबर पर पुष्टि करें जिस पर आप पहले से भरोसा करते हैं।",
           drop: function (n) { return "इस वाक्य के बिना धोखे का स्कोर " + n + " अंक घट जाता है।"; }, alone: function (n) { return "अकेले यह वाक्य " + n + "% धोखे जैसा दिखता है।"; },
@@ -87,7 +83,6 @@
     root.appendChild(lg);
     if (data.guard) root.appendChild(el("p", "aex-note", data.guard === "transaction_alert" ? t.guardTx : t.guardAdv));
     else if (data.quiet) root.appendChild(el("p", "aex-note", t.quiet));
-    if (!data.guard && data.raised_by) root.appendChild(el("p", "aex-note", data.raised_by === "link" ? t.ruleLink : t.ruleEasy));
     var seen = {}, chips = el("ul", "aex-chips");
     data.spans.forEach(function (s) { if (!seen[s.why]) { seen[s.why] = 1; chips.appendChild(el("li", "", s.why.charAt(0).toUpperCase() + s.why.slice(1))); } });
     if (chips.children.length) root.appendChild(chips);

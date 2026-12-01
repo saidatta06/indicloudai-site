@@ -1,4 +1,3 @@
-(function(){var y=document.getElementById('y');if(y)y.textContent=String(new Date().getFullYear())})();
 (function(){
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,hov=matchMedia('(hover:hover)').matches;
 var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};

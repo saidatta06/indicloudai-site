@@ -2,8 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://antahpragna-api.onrender.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antahpragna model card | IndiCloudAI</title>
 <meta name="description" content="Architecture, intended use, evaluation results and known limitations of the Antahpragna on-device scam detection model.">
@@ -18,8 +16,11 @@
 <meta property="og:url" content="https://indicloudai.in/model-card.html">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script src="theme.js"></script>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,54 +28,51 @@
 <header><div class="wrap"><a class="logo" href="index.html"><img class="lm" src="logo-mark.png" alt="" width="53" height="34"><span class="wm">IndiCloud<i>AI</i></span></a><nav aria-label="Main"><a href="index.html">Home</a><a href="products.html">Product</a><a href="playground.html">Playground</a><a href="technology.html">Technology</a><a href="security.html">Security</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><button id="theme" class="tbtn" type="button" aria-label="Switch light or dark theme">◐</button></div></header>
 <main id="main">
 <div class="wrap ph"><h1>Antahpragna model card.</h1><p class="lead">A plain account of what the model is, how it was built and tested, and where it falls short.</p></div>
-<section><div class="wrap"><div class="mc-hd"><span>Task: scam message classification</span><span>English, Hinglish + 11 Indian languages</span><span>43 classes (31 scam, 12 safe)</span><span>On-device, Android</span><span>Model v10</span><span>Last updated: December 2026</span></div>
+<section><div class="wrap"><div class="mc-hd"><span>Task: scam message classification</span><span>11 Indian languages</span><span>43 classes (31 scam, 12 safe)</span><span>On-device, Android</span><span>Last updated: November 2026</span></div>
 <h2 class="h" style="margin-top:2rem">Model details</h2>
 <dl><dt>Name</dt><dd>Antahpragna on-device classifier</dd>
-<dt>Origin</dt><dd>Student model distilled from a 506 million parameter MuRIL teacher. The student has 55.4 million parameters.</dd>
-<dt>Training method</dt><dd>Knowledge distillation with temperature scaling and a combined KL-divergence and cross-entropy loss. Version 10 was then fine-tuned from the earlier v5d model to cut false alarms: the transformer layers and classifier were retrained (4.95 million parameters) while the multilingual vocabulary table was kept frozen, so knowledge of all the languages is preserved.</dd>
-<dt>Deployment format</dt><dd>ONNX with 32-bit float weights (about 222 MB), run with ONNX Runtime on the phone’s CPU. We do not use NNAPI acceleration: it is deprecated from Android 15 and can change the numbers.</dd>
+<dt>Architecture</dt><dd>Student model distilled from a 506 million parameter MuRIL teacher. The student has 55.4 million parameters.</dd>
+<dt>Training method</dt><dd>Knowledge distillation with temperature scaling and a combined KL-divergence and cross-entropy loss.</dd>
+<dt>Deployment format</dt><dd>ONNX with 32-bit float weights (about 222 MB), with NNAPI FP16 acceleration on supported Android devices.</dd>
 <dt>Output</dt><dd>A probability for each of 43 classes: 31 scam types and 12 safe types (for example normal bank alerts, one-time-code messages and everyday chat). The risk level, the reasons and the advice shown to the user are built on top of these probabilities.</dd>
 <dt>Languages</dt><dd>English, Hinglish and 11 Indian languages: Hindi, Telugu, Tamil, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi, Odia and Urdu, including romanised text. Answers are available in English and Hindi.</dd>
-<dt>Versions</dt><dd>The app and the web playground use the same model, <strong>v10</strong> (December 2026), and the same decision rules. On a fixed set of test messages they give identical scores and verdicts. v10 was retrained from v5d after the earlier model raised false alarms on genuine e-mails, receipts, long paragraphs and mixed-language messages.</dd>
+<dt>Versions</dt><dd>The web playground runs a newer research version (v5d). It was retrained with additional real and synthetic messages, finance conversations, adversarial examples and a fake-link check. The installed app may run an earlier version until it is updated.</dd>
 <dt>Architecture</dt><dd>6-layer transformer, hidden size 256, 8 attention heads, 55.4 million parameters, cased WordPiece vocabulary of 197,285 tokens, 128-token input limit. Longer or padded messages are also checked in parts.</dd>
-<dt>Safeguards</dt><dd>Sentence-level scanning, text normalisation (invisible characters, look-alike letters, ALL CAPS), a fake-link check against 169 official web addresses of 66 banks, government services and brands, checks that recognise ordinary bank alerts and safety reminders, plain-language answers with reasons and steps, per-type reliability statements, and a regression gate that every new model and every deployment must pass.</dd></dl></div></section>
+<dt>Safeguards</dt><dd>Sentence-level scanning, text normalisation (invisible characters, look-alike letters, ALL CAPS), a fake-link check against about 150 official domains, plain-language answers with reasons and steps, per-type reliability statements, and a weekly review and release gate for every new model.</dd></dl></div></section>
 <section><div class="wrap"><h2 class="h">Intended use</h2>
 <div class="cols" style="counter-reset:none"><div><h3>In scope</h3><p>Helping individuals notice likely scam messages in SMS, messaging apps, links and UPI requests, so they can pause before they act.</p></div>
 <div><h3>Out of scope</h3><p>Legal or forensic decisions, enforcement against individuals, bulk surveillance of messages, or any use that removes human judgement.</p></div>
 <div><h3>Users</h3><p>Everyday phone users, including families who want extra safeguards for parents and elders.</p></div></div></div></section>
 <section><div class="wrap"><h2 class="h">Evaluation</h2>
 <div class="scroll"><table><thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">What it means</th></tr></thead><tbody>
-<tr><th scope="row">Scams that get a warning (v10)</th><td>99.3%</td><td>About 6,000 held-out generated scam messages in 12 languages. Wordings in the test were never seen in training.</td></tr>
-<tr><th scope="row">Scams without a link, 13 languages (v10)</th><td>94.4%</td><td>19,529 held-out scams with no link (account block, UPI-PIN “refund”, lottery fee, fake police call and more). Weakest: Hindi 75%, Bengali 81%.</td></tr>
-<tr><th scope="row">All 31 scam types, mixed language and script (v10)</th><td>88.0%</td><td>12,854 scams in mixed languages (Hinglish), mixed scripts and romanised Indian languages.</td></tr>
-<tr><th scope="row">Genuine real e-mails wrongly given a pop-up warning</th><td>1.2% (was 14.7% with v5d)</td><td>1,879 genuine e-mails from the public Enron dataset. A quieter “possible scam” notice was shown for 13.1%.</td></tr>
-<tr><th scope="row">Genuine messages wrongly given a pop-up warning</th><td>0.01% to 0.08%</td><td>7,470 held-out genuine Indian messages and 1,331 genuine real SMS (UCI dataset).</td></tr>
-<tr><th scope="row">Long genuine paragraphs</th><td>3.3% pop-up, 40.9% any warning</td><td>Several genuine messages joined into one. This is the largest remaining source of unnecessary warnings.</td></tr>
-<tr><th scope="row">Hand-written cases</th><td>46 of 46 genuine correct; 66 of 73 scams warned</td><td>Cases written independently of the training data, in 13 languages.</td></tr>
-<tr><th scope="row">Validation accuracy (original model)</th><td>99.68%</td><td>On the original held-out validation set, which is easier than real messages.</td></tr></tbody></table></div>
-<div class="note"><strong>Read these numbers carefully.</strong>Most test messages are machine-generated, because no public dataset of real Indian scam and genuine messages in 12 languages exists, and the non-English text has not yet been reviewed by native speakers. The real-message sets (Enron e-mail, UCI SMS) are English. Real-world results can be lower for new scam patterns and under-represented languages. No classifier is error-free, so the app only warns: it never blocks, deletes or replies.</div></div></section>
+<tr><th scope="row">Validation accuracy</th><td>99.68%</td><td>Measured on our held-out validation set.</td></tr>
+<tr><th scope="row">Independent real-message test (v5d)</th><td>About 84% of scams caught; about 5% of normal messages wrongly flagged</td><td>Measured on about 870 messages from public SMS datasets that were not used for training.</td></tr>
+<tr><th scope="row">Attack test (v5d)</th><td>About 83% of scams still caught</td><td>1,020 disguised variants: friendly padding, scams hidden among harmless text, look-alike letters, invisible characters, ALL CAPS.</td></tr>
+<tr><th scope="row">Pre-release test suite</th><td>138 cases</td><td>Hand-built cases covering tech-support, delivery and KYC scams and minority-language patterns.</td></tr></tbody></table></div>
+<div class="note"><strong>Read the 99.68% carefully.</strong>It is a score on our own held-out validation set. On independent real-world messages the measured result is lower, as the v5d rows above show. Real-world accuracy can also be lower for new scam patterns and under-represented languages. That is why we keep a separate test suite and publish its findings.</div></div></section>
 <section><div class="wrap"><h2 class="h">Known limitations</h2>
-<ul class="prin"><li><strong>Weak spots found in testing</strong>Hindi and Bengali scams without a link are caught less often (75% and 81%). Some tech-support scams (“your computer has a virus, install this app”) and fake debit alerts with a number to call can be missed.</li>
-<li><strong>False positives</strong>Long genuine messages that cover several topics still get a quiet “possible scam” notice in about a third of cases. Calls, media, downloads and system notices are not scanned at all. Some false alarms can still occur.</li>
+<ul class="prin"><li><strong>Weak spots found in testing</strong>Tech-support scams, delivery scams and some minority-language patterns were weaker areas in pre-release testing, and KYC scams were sometimes misclassified.</li>
+<li><strong>False positives</strong>System notifications triggered false alarms in testing. We reduced this with a package-name whitelist. Some false positives can still occur.</li>
 <li><strong>Normal talk about money</strong>Everyday conversations about savings or investing can still be scored as risky. The playground shows a cautious “Low risk” or “Risky” answer for these instead of a firm “scam” verdict.</li>
-<li><strong>Scams without a link, number or payment request</strong>These are harder to recognise. About 6% of link-free scams got no warning in testing.</li>
+<li><strong>Scams without a link, number or payment request</strong>These are harder to recognise. About 16% of scams were missed in independent testing.</li>
 <li><strong>New scams</strong>Scammers change wording quickly. A message the model has not seen the pattern of may be missed, so the app is an aid and not a guarantee.</li></ul></div></section>
 <section><div class="wrap"><h2 class="h">Privacy and data handling</h2>
-<p>Analysis runs on the user’s own device. Message contents are not sent to our servers. Automatic protection uses Android’s notification access for this purpose only, and only after you agree to the in-app notice. The app has no internet permission. See the <a href="antahpragna/privacy.html">app privacy policy</a>, the <a href="privacy.html">website privacy policy</a> and our <a href="security.html">security page</a>.</p>
+<p>Analysis runs on the user’s own device. Message contents are not sent to our servers. Background scanning uses Android’s notification and accessibility services for this purpose only. See our <a href="privacy.html">privacy policy</a> and <a href="security.html">security page</a>.</p>
 <p>The web <a href="playground.html">playground</a> sends the text you submit to a preview server outside India (currently Singapore) to be classified. Our service does not store it or use it for training, unless you choose to send optional feedback with “share this message” ticked (see the privacy policy). We plan to move the preview to an Indian cloud region.</p>
 <p class="m">Questions or corrections: <a href="mailto:dev@indicloudai.in">dev@indicloudai.in</a></p></div></section>
 <section class="band"><div class="wrap"><h2>Work with IndiCloudAI</h2><p>Pilots, partnerships, research collaborations and investor enquiries are welcome.</p><div class="btns"><a class="btn" href="contact.html">Contact us</a></div></div></section>
 </main>
 <footer><div class="wrap">
 <div class="fg">
-<div><a class="ft-logo" href="index.html"><img src="logo.png" alt="IndiCloudAI: Innovation, Cloud, Intelligence" width="152" height="124"></a><p>Domain-expert AI built in India.</p></div>
+<div><a class="ft-logo" href="index.html"><img src="logo.png" alt="IndiCloudAI: Innovation, Cloud, Intelligence" width="152" height="124"></a><p>Domain-expert AI built and hosted in India.</p></div>
 <div><h3>Company</h3><a href="about.html">About</a><a href="products.html">Product</a><a href="technology.html">Technology</a><a href="security.html">Security</a></div>
 <div><h3>Resources</h3><a href="model-card.html">Model card</a><a href="brand.html">Brand kit</a></div>
-<div><h3>Legal</h3><a href="privacy.html">Privacy policy</a><a href="antahpragna/privacy.html">App privacy policy</a><a href="terms.html">Terms of use</a></div>
+<div><h3>Legal</h3><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
 <div><h3>Connect</h3><a href="mailto:dev@indicloudai.in">dev@indicloudai.in</a><a href="https://www.linkedin.com/company/indicloudai/" rel="noopener" target="_blank">Follow us on LinkedIn</a><span class="addr" data-addr hidden></span></div>
 </div>
 <div class="fb">© <span id="y">2026</span> IndiCloudAI. All rights reserved.</div>
 </div></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 <button id="totop" class="totop" type="button" aria-label="Back to top">↑</button>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="config.js"></script><script src="site.js" defer></script>
