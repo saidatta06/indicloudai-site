@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-splash>
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://antahpragna-api.onrender.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
@@ -23,70 +23,92 @@
 <script src="theme.js"></script>
 </head>
 <body>
+<div id="splash" role="dialog" aria-label="IndiCloudAI intro"><div class="ba-s"></div><button class="ba-skip" type="button">Skip intro</button></div>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><a class="logo" href="index.html"><img class="lm" src="logo-mark.png" alt="" width="53" height="34"><span class="wm">IndiCloud<i>AI</i></span></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="products.html">Product</a><a href="playground.html">Playground</a><a href="technology.html">Technology</a><a href="security.html">Security</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><button id="theme" class="tbtn" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></div></header>
+<div id="prog" aria-hidden="true"></div>
+<header><div class="wrap"><a class="logo" href="index.html"><img class="lm" src="logo-mark.png" alt="" width="53" height="34"><span class="wm">IndiCloud<i>AI</i></span></a><nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="products.html">Product</a><a href="playground.html">Playground</a><a href="technology.html">Technology</a><a href="security.html">Security</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><button id="theme" class="tbtn" type="button" aria-label="Switch light or dark theme">◐</button></div></header>
 <main id="main">
-<section class="hero"><div class="wrap hero-in">
-<div class="hero-copy">
-<h1>Spot the scam before you tap.</h1>
-<p class="lead">Antahpragna reads a message on your Android phone and tells you, in plain words, why it looks like a scam. It works in English, Hinglish and 11 Indian languages, and the message never leaves your phone.</p>
-<div class="btns"><a class="btn p" href="playground.html">Test a message</a><a class="btn" href="#how">How it works</a></div>
-<p class="m">An app by IndiCloudAI, in testing before its Google Play release.</p>
-</div>
-<figure class="spec play" aria-labelledby="spec-cap">
-<div class="spec-tabs" role="group" aria-label="Language of the example message"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button><button type="button" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button></div>
-<div class="sms"><p class="from">Unknown sender</p>
-<p class="body" data-lang="en">Dear customer, your SBI <mark data-n="1">KYC will expire today</mark>. Update now at <mark data-n="2">http://sbi-kyc-update.xyz/login</mark> to <mark data-n="3">avoid your account being blocked</mark>.</p>
-<p class="body" data-lang="hi" lang="hi" hidden>प्रिय ग्राहक, आपका SBI <mark data-n="1">KYC आज समाप्त हो जाएगा</mark>। <mark data-n="3">खाता ब्लॉक होने से बचने</mark> के लिए अभी <mark data-n="2">http://sbi-kyc-update.xyz/login</mark> पर अपडेट करें।</p>
-<p class="body" data-lang="te" lang="te" hidden>ప్రియమైన కస్టమర్, మీ SBI <mark data-n="1">KYC ఈ రోజు గడువు ముగుస్తుంది</mark>. <mark data-n="3">ఖాతా బ్లాక్ కాకుండా</mark> ఉండాలంటే వెంటనే <mark data-n="2">http://sbi-kyc-update.xyz/login</mark> లో అప్‌డేట్ చేయండి.</p></div>
-<ol class="notes">
-<li>A deadline of today, to rush you before you think.</li>
-<li>The link goes to sbi-kyc-update.xyz, which is not SBI. The real site is sbi.co.in.</li>
-<li>A threat to block your account if you do not act.</li></ol>
-<div class="verdict"><strong>Scam: do not respond</strong><span>Fake KYC and account-block warning</span><span class="risk"><span class="risk-bar"><i></i></span>Risk score 99%</span></div>
-<figcaption id="spec-cap">Model v10’s actual verdict on this example message, which scores 99% in all three languages.</figcaption>
-</figure>
-</div></section>
+<div class="wrap hero"><canvas id="net" aria-hidden="true"></canvas><div>
+<div class="rot">Scam protection in <b id="rot">हिन्दी</b></div>
+<h1>Domain-expert AI that runs <span class="grad">in India</span>, on Indian data.</h1>
+<p class="lead">IndiCloudAI builds small language models for cybersecurity and public-interest problems. They are compact enough to run on a phone or inside an Indian data centre, so sensitive data does not have to leave the country.</p>
+<div class="btns"><a class="btn p" href="#story">See how it works</a><a class="btn" href="contact.html">Get in touch</a></div>
+<div class="where"><i></i>Headquartered in India</div></div>
+<div class="stage" aria-hidden="true"><svg class="chakra" viewBox="0 0 100 100" fill="none" stroke-width=".9" aria-hidden="true"><defs><linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#f0861a"/><stop offset="1" stop-color="#ffb43b"/></linearGradient></defs><g style="stroke:var(--brand)"><circle cx="50" cy="50" r="46" stroke-width="1.4"/><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="8" stroke-width="1.4"/></g><g stroke="url(#cg)"><line x1="64.00" y1="50.00" x2="90.00" y2="50.00"/><line x1="63.52" y1="53.62" x2="88.64" y2="60.35"/><line x1="62.12" y1="57.00" x2="84.64" y2="70.00"/><line x1="59.90" y1="59.90" x2="78.28" y2="78.28"/><line x1="57.00" y1="62.12" x2="70.00" y2="84.64"/><line x1="53.62" y1="63.52" x2="60.35" y2="88.64"/><line x1="50.00" y1="64.00" x2="50.00" y2="90.00"/><line x1="46.38" y1="63.52" x2="39.65" y2="88.64"/><line x1="43.00" y1="62.12" x2="30.00" y2="84.64"/><line x1="40.10" y1="59.90" x2="21.72" y2="78.28"/><line x1="37.88" y1="57.00" x2="15.36" y2="70.00"/><line x1="36.48" y1="53.62" x2="11.36" y2="60.35"/><line x1="36.00" y1="50.00" x2="10.00" y2="50.00"/><line x1="36.48" y1="46.38" x2="11.36" y2="39.65"/><line x1="37.88" y1="43.00" x2="15.36" y2="30.00"/><line x1="40.10" y1="40.10" x2="21.72" y2="21.72"/><line x1="43.00" y1="37.88" x2="30.00" y2="15.36"/><line x1="46.38" y1="36.48" x2="39.65" y2="11.36"/><line x1="50.00" y1="36.00" x2="50.00" y2="10.00"/><line x1="53.62" y1="36.48" x2="60.35" y2="11.36"/><line x1="57.00" y1="37.88" x2="70.00" y2="15.36"/><line x1="59.90" y1="40.10" x2="78.28" y2="21.72"/><line x1="62.12" y1="43.00" x2="84.64" y2="30.00"/><line x1="63.52" y1="46.38" x2="88.64" y2="39.65"/></g></svg><svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#ring">INNOVATION · CLOUD · INTELLIGENCE · </textPath></text><circle cx="100" cy="100" r="7" fill="var(--orange)"/></svg><div class="phone" id="phone"><div class="screen">
+<div class="stat"><span>9:41</span><span>5G ▮▮▮</span></div><div class="sbar"><b>Antahpragna</b><span class="live">● On-device</span></div>
+<div class="msg"><small>SMS · just now</small><p>Your KYC expires today. Update now: http://kyc-update.example</p></div>
+<div class="verdict"><span class="vi">!</span><div><strong>Likely scam</strong><small>KYC fraud pattern</small></div></div>
+<div class="acts"><span>See why</span><span>Dismiss</span></div>
+<div class="foot">Analysed offline. Nothing left this phone.</div></div></div>
+<div class="chip c1">11 languages</div><div class="chip c2">Works offline</div><div class="chip c3">Data stays in India</div></div></div>
+<div class="wrap">
+<div class="metrics"><div><strong data-count="55.4" data-dec="1" data-suf="M">55.4M</strong><small>parameters, on-device</small></div><div><strong data-count="11">11</strong><small>Indian languages</small></div><div><strong data-count="31">31</strong><small>scam types</small></div><div><strong data-count="94" data-suf="%">94%</strong><small>of link-free scams warned in a 13-language test, with pop-up false alarms on about 1% of genuine e-mails</small></div></div></div>
 
-<section class="facts" aria-label="Antahpragna in numbers"><div class="wrap"><ul class="figs">
-<li><strong>94%</strong><span>of scams without a link got a warning in our 13-language test</span></li>
-<li><strong>1.2%</strong><span>of genuine e-mails got a pop-up warning, down from 14.7% before v10</span></li>
-<li><strong>55.4M</strong><span>parameters: small enough to run offline on a phone</span></li>
-<li><strong>31</strong><span>scam types it can name, from fake KYC to fake police threats</span></li></ul></div></section>
+<section id="story"><div class="wrap"><h2 class="h">Follow one scam message.</h2>
+<p class="lead" style="margin-top:0;max-width:52ch">Scroll to watch how Antahpragna handles it, entirely on the phone. The screens are an illustration.</p>
+<div class="sgrid"><div class="spin"><div class="phone sp" id="sphone" data-step="0"><div class="screen">
+<div class="stat"><span>9:41</span><span>5G ▮▮▮</span></div><div class="sbar"><b>Antahpragna</b><span class="live">● On-device</span></div>
+<div class="layer l0"><span class="pill">Unknown sender</span><div class="msg"><small>SMS · 2 min ago</small><p>Your KYC expires today. Update now: http://kyc-update.example</p></div></div>
+<div class="layer l1"><span class="pill">✈ Works offline</span><div class="msg scan"><small>Analysing on this device…</small><p>Your KYC expires today. Update now: http://kyc-update.example</p></div></div>
+<div class="layer l2"><div class="verdict"><span class="vi">!</span><div><strong>Likely scam</strong><small>KYC fraud pattern</small></div></div><div class="msg"><small>Link check</small><p>Suspicious link. Do not open.</p></div><div class="acts"><span>See why</span><span>Dismiss</span></div></div>
+<div class="layer l3"><div class="msg"><small>What to do</small><p>Do not open the link. Update KYC only in your bank’s official app.</p></div><div class="msg"><small>Already paid or shared a code?</small><p>Call 1930 or report at cybercrime.gov.in.</p></div></div>
+</div></div></div>
+<ol class="sl"><li data-i="0"><span class="n">01</span><h3>A message arrives</h3><p>A text claims your KYC is about to expire and asks you to tap a link. It could arrive in any of 11 Indian languages.</p></li>
+<li data-i="1"><span class="n">02</span><h3>The model reads it on the phone</h3><p>Our 55.4M-parameter model analyses the message locally. The app has no internet permission, so no message can be sent to a server.</p></li>
+<li data-i="2"><span class="n">03</span><h3>You get a clear warning</h3><p>Antahpragna names the scam type, explains why, and calls out a link that imitates a bank or brand. It only warns: it never blocks, deletes or replies.</p></li>
+<li data-i="3"><span class="n">04</span><h3>You know what to do next</h3><p>Concrete steps for that type of scam, and India’s cyber-fraud helpline 1930 and cybercrime.gov.in if money or a code has already gone.</p></li></ol></div></div></section>
 
-<section id="how"><div class="wrap"><h2 class="h">How it works</h2>
-<ol class="flow">
-<li><h3>A message arrives</h3><p>By SMS, WhatsApp, Telegram, e-mail, or a shopping or bank app.</p></li>
-<li><h3>It is checked on the phone</h3><p>The model reads it on the device. The app has no internet permission, so the message cannot leave.</p></li>
-<li><h3>You get a warning with reasons</h3><p>The scam type, why it looks risky, and any link that imitates a real bank or brand. It never blocks, deletes or replies.</p></li>
-<li><h3>You know what to do next</h3><p>Steps for that kind of scam, and the 1930 helpline or cybercrime.gov.in if money or a code has already gone.</p></li></ol></div></section>
+<section><div class="wrap"><h2 class="h">What we do</h2>
+<div class="cols"><div><i class="ic o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></i><h3>Domain language models</h3><p>Compact models trained on one field and tested against it, instead of one model that answers everything.</p></div>
+<div><i class="ic c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><h3>On-device and India-resident AI</h3><p>Models run on the user’s device or in Indian cloud regions, so data stays in the country.</p></div>
+<div><i class="ic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><h3>AI for cybersecurity</h3><p>Our first application detects scams in 11 Indian languages, with no internet connection needed.</p></div></div></div></section>
 
-<section class="t"><div class="wrap two"><div><h2 class="h">What the app does</h2>
-<p>Antahpragna watches incoming notifications only after you switch Automatic protection on and agree to a plain notice. You can also check any message yourself.</p>
-<div class="btns"><a class="btn" href="products.html">Product details</a><a class="btn" href="antahpragna/privacy.html">App privacy policy</a></div></div>
-<ul class="feat"><li><strong>Automatic protection</strong>Checks incoming notifications and warns you when one looks like a scam.</li><li><strong>Check any message</strong>Paste it, share it to the app, or select text and choose “Check with Antahpragna”.</li><li><strong>Fake-link check</strong>Spots web addresses that imitate 66 banks, government services and brands, and names the real site.</li><li><strong>Plain answers</strong>The risk level, the reasons and the next steps, in English and Hindi.</li><li><strong>Private by design</strong>No internet permission, no ads, no analytics.</li></ul></div></section>
+<section><div class="wrap rdg"><div><h2 class="h">Data stays in India by design.</h2>
+<p>The Antahpragna app checks messages on the phone and has no internet permission, so your messages never leave the device. The only service that receives text today is the web playground preview, on a server in Singapore; we plan to move it to an Indian region.</p>
+<div class="btns"><a class="btn p" href="security.html">Data and security</a></div></div>
+<div class="dia"><svg viewBox="0 0 760 300" role="img" aria-label="Data flows from the phone to an Indian cloud region and a domain model, all inside India. The path to foreign clouds is blocked.">
+<rect x="10" y="10" width="570" height="280" rx="26" fill="none" stroke="var(--navy)" stroke-width="2.5" stroke-dasharray="3 8"/>
+<text x="32" y="42" font-size="15">Inside India</text>
+<rect x="36" y="110" width="124" height="80" rx="14" fill="var(--glass)" stroke="var(--line)" stroke-width="2"/><text x="98" y="156" font-size="15" text-anchor="middle">Your phone</text>
+<rect x="228" y="110" width="140" height="80" rx="14" fill="var(--glass)" stroke="var(--line)" stroke-width="2"/><text x="298" y="146" font-size="14" text-anchor="middle">Indian cloud</text><text x="298" y="166" font-size="12" text-anchor="middle" class="s">Mumbai · Hyderabad</text>
+<rect x="436" y="110" width="124" height="80" rx="14" fill="var(--navy)"/><text x="498" y="156" font-size="15" text-anchor="middle" style="fill:var(--on)">Domain SLM</text>
+<path d="M160 150H228M368 150H436" stroke="var(--line)" stroke-width="3"/>
+<circle r="6" fill="var(--saffron)"><animateMotion dur="2.2s" repeatCount="indefinite" path="M160 150H228"/></circle>
+<circle r="6" fill="var(--saffron)"><animateMotion dur="2.2s" begin=".9s" repeatCount="indefinite" path="M368 150H436"/></circle>
+<path d="M560 150H650" stroke="var(--line)" stroke-width="3" stroke-dasharray="4 7"/>
+<circle r="6" fill="var(--sky)"><animateMotion dur="2.6s" repeatCount="indefinite" path="M545 150H578"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="2.6s" repeatCount="indefinite"/></circle>
+<circle cx="598" cy="150" r="16" fill="var(--bg)" stroke="var(--saffron)" stroke-width="3"/><path d="M590 142l16 16M606 142l-16 16" stroke="var(--saffron)" stroke-width="3"/>
+<rect x="650" y="118" width="96" height="64" rx="14" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 6"/><text x="698" y="146" font-size="13" text-anchor="middle" class="s">Foreign</text><text x="698" y="164" font-size="13" text-anchor="middle" class="s">clouds</text></svg></div></div></section>
 
-<section><div class="wrap two"><div><h2 class="h">Where it is still weak</h2>
-<p>No scam detector is always right, and we would rather tell you where ours struggles. Scams without a link are caught less often in Hindi (75%) and Bengali (81%) than in other languages. Long genuine messages that cover several topics sometimes get a quiet “possible scam” notice. Some tech-support scams and fake debit alerts can be missed.</p>
-<p>So treat a warning as a reason to check, and confirm any request for money, codes or logins through the official app or a number you already trust.</p>
-<div class="btns"><a class="btn" href="model-card.html">Read the model card</a></div></div>
-<div class="fig" role="img" aria-label="Bar chart: the teacher model has 506 million parameters; the Antahpragna model has 55.4 million, about 11 percent of the size."><h3>Small on purpose</h3>
+<section id="stack"><div class="wrap two"><div><h2 class="h">Inside the model.</h2>
+<p>From a 506M-parameter Indic teacher to a 55.4M-parameter model that runs on a phone. The current version, v10, was then fine-tuned to cut false alarms on genuine e-mails, receipts and mixed-language messages.</p>
+<div class="btns"><button class="btn p" id="explode" type="button">Explode or collapse view</button></div></div>
+<div class="iso" id="iso" aria-label="Exploded view of the four model stages"><div class="iso-in">
+<div class="slab" style="--i:0;--t:var(--acc)"><b>1 · Indic teacher</b><small>506M parameters, multilingual</small></div>
+<div class="slab" style="--i:1;--t:var(--cyan)"><b>2 · Distillation</b><small>Student learns the teacher’s skill</small></div>
+<div class="slab" style="--i:2;--t:var(--green)"><b>3 · ONNX export</b><small>Portable format for Android</small></div>
+<div class="slab" style="--i:3;--t:var(--brand)"><b>4 · On-device model</b><small>55.4M parameters, Android</small></div></div></div></div></section>
+<section><div class="wrap two"><div><h2 class="h">Antahpragna: scam detection that works offline.</h2>
+<p>An Android app that checks messages on the phone and warns you about likely scams arriving by SMS, WhatsApp, Telegram, e-mail, shopping and bank apps. No message leaves the device.</p>
+<div class="fig" role="img" aria-label="Bar chart: the teacher model has 506 million parameters; the Antahpragna on-device model has 55.4 million, about 11 percent of the size."><h2>One model, distilled to run offline</h2>
 <div class="bar"><span>Teacher model (MuRIL)<span>506M parameters</span></span><div class="track"><span class="fill" style="width:100%"></span></div></div>
-<div class="bar s"><span>Antahpragna model<span>55.4M parameters</span></span><div class="track"><span class="fill" style="width:11%"></span></div></div>
-<p>A model trained for one job can be tested against that job, and is small enough to run on the phone where the message already is.</p></div></div></section>
+<div class="bar s"><span>Antahpragna on-device model<span>55.4M parameters</span></span><div class="track"><span class="fill" style="width:11%"></span></div></div>
+<p>Roughly 11% of the teacher’s size, exported as ONNX for Android.</p></div>
+<div class="btns"><a class="btn p" href="products.html">Product details</a><a class="btn" href="model-card.html">Model card</a><a class="btn" href="playground.html">Try the playground</a></div></div><ul class="feat"><li><strong>Automatic protection</strong>With your consent, checks incoming notifications and warns you when one looks like a scam.</li><li><strong>Check any message</strong>Paste it, share it to the app, or select text and choose “Check with Antahpragna”.</li><li><strong>Fake-link check</strong>Spots web addresses that imitate 66 banks, government services and brands.</li><li><strong>Plain answers</strong>Risk level, reasons and next steps, in English and Hindi.</li><li><strong>Private by design</strong>No internet permission, no ads, no analytics.</li></ul></div></section>
 
-<section class="t"><div class="wrap"><h2 class="h">Where we are</h2>
-<div class="cols"><div><span class="st now">In testing</span><h3>Antahpragna for Android</h3><p>Version 0.2.0 with model v10, before its Google Play release. <a href="contact.html">Ask us about early access.</a></p></div>
-<div><span class="st next">Preview</span><h3>API and playground</h3><p>Try the model in your browser. The preview server is in Singapore for now, with a move to an Indian region planned.</p></div>
-<div><span class="st later">Later</span><h3>More domain models</h3><p>Further small models for one job each, in security and public-interest problems.</p></div></div></div></section>
+<section><div class="wrap"><h2 class="h">Principles we build on.</h2><ul class="prin"><li><strong>Data stays with you</strong>User messages are checked on the device. We do not collect them to train models.</li><li><strong>Small and specific</strong>A model built for one job can be tested and trusted.</li><li><strong>Honest about limits</strong>We publish how often the model is wrong, and where it is weakest.</li></ul></div></section>
+<section><div class="wrap two"><div><h2 class="h">Built in India, for India.</h2>
+<p>IndiCloudAI is an Indian deep-tech startup building accurate, private AI for Indian users.</p>
+<div class="btns"><a class="btn p" href="about.html">About the company</a><a class="btn" href="https://www.linkedin.com/company/indicloudai/" rel="noopener" target="_blank">Follow us on LinkedIn</a></div></div>
+<dl style="grid-template-columns:8rem 1fr;margin-top:0"><dt>Focus</dt><dd>Domain-expert small language models</dd><dt>Product</dt><dd>Antahpragna, offline scam detection</dd><dt>Based in</dt><dd>India</dd><dt>Contact</dt><dd><a href="mailto:dev@indicloudai.in">dev@indicloudai.in</a></dd></dl></div></section>
 
-<section><div class="wrap two"><div><h2 class="h">Questions, answered</h2><p>Something else? Write to <a href="mailto:dev@indicloudai.in">dev@indicloudai.in</a>.</p></div>
-<div><details class="qa"><summary>Does Antahpragna send my messages to a server?</summary><p>No. The model runs on your phone, and the app has no internet permission, so it cannot send anything anywhere. See the <a href="antahpragna/privacy.html">app privacy policy</a>.</p></details>
-<details class="qa"><summary>Can it be wrong?</summary><p>Yes. In our tests it warned about 94% of scams without a link across 13 languages, and gave a pop-up warning for about 1% of genuine e-mails. The <a href="model-card.html">model card</a> lists where it is weakest.</p></details>
-<details class="qa"><summary>Which languages does it understand?</summary><p>English, Hinglish, Hindi, Telugu, Tamil, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi, Odia and Urdu, including Indian languages typed in English letters. Its answers are in English or Hindi.</p></details>
-<details class="qa"><summary>Is the playground the same as the app?</summary><p>It uses the same model and the same rules. The difference is where it runs: the playground sends your text to our preview server in Singapore, while the app never sends anything.</p></details>
-<details class="qa"><summary>How can we run a pilot?</summary><p>Email <a href="mailto:dev@indicloudai.in">dev@indicloudai.in</a> with your use case and the languages you need.</p></details></div></div></section>
-
+<section><div class="wrap"><h2 class="h">Where we are, and what’s next.</h2>
+<div class="cols"><div><span class="st now">Testing</span><h3>Antahpragna on Android</h3><p>Offline scam detection in English, Hinglish and 11 Indian languages, for 31 scam types. In testing before its Google Play release.</p></div>
+<div><span class="st next">Preview</span><h3>API and playground</h3><p>Try the model in your browser. The preview runs outside India for now, with a move to an Indian region planned.</p></div>
+<div><span class="st later">Later</span><h3>More domain models</h3><p>Further small, domain-expert models for security and public-interest problems.</p></div></div>
+<h3 style="margin-top:2.4rem">Built with</h3>
+<div class="stack"><span>Kotlin</span><span>Jetpack Compose</span><span>ONNX (FP32)</span><span>ONNX Runtime</span><span>Python</span><span>FastAPI</span></div></div></section>
+<section><div class="wrap"><h2 class="h">Questions, answered.</h2><details class="qa"><summary>Does Antahpragna send my messages to a server?</summary><p>No. The model runs on your phone, and the app has no internet permission, so it cannot send anything anywhere. See the <a href="antahpragna/privacy.html">app privacy policy</a>.</p></details><details class="qa"><summary>Can it be wrong?</summary><p>Yes. In our tests it warned about 94% of link-free scams across 13 languages, and gave a pop-up warning for about 1% of genuine e-mails. The <a href="model-card.html">model card</a> lists where it is weakest. Always confirm a request for money, codes or logins through the official app or number.</p></details><details class="qa"><summary>Why small language models instead of one large model?</summary><p>A small model trained on one domain can be tested and measured against that domain, and it is light enough to run on a device or in an Indian data centre.</p></details><details class="qa"><summary>Where does your cloud data live?</summary><p>The app needs no cloud. The public playground preview runs on a server in Singapore and does not store the text you submit, unless you choose to share it as feedback. We plan to move it to an Indian region.</p></details><details class="qa"><summary>How can we run a pilot?</summary><p>Email dev@indicloudai.in with your use case, and we will get back to you.</p></details></div></section>
 <section class="band"><div class="wrap"><h2>Work with IndiCloudAI</h2><p>Pilots, partnerships, research collaborations and investor enquiries are welcome.</p><div class="btns"><a class="btn" href="contact.html">Contact us</a></div></div></section>
 </main>
 <footer><div class="wrap">
@@ -101,6 +123,7 @@
 </div></footer>
 <button id="totop" class="totop" type="button" aria-label="Back to top">↑</button>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="brand-anim.js" defer></script>
 <script src="config.js"></script><script src="site.js" defer></script>
 </body>
 </html>
