@@ -61,12 +61,18 @@ function err(msg){$('pg-empty').hidden=true;res.hidden=false;res.className='pg-r
   res.querySelector('.pg-why').hidden=true;$('pg-hlbox').hidden=true;res.querySelector('.pg-do').hidden=true;res.querySelector('.pg-top').innerHTML='';res.querySelector('.pg-meta').textContent='';$('pg-fb').hidden=true}
 function call(text){
   return fetchT(API+'/v1/classify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,top_k:5,lang:lang}),cache:'no-store'},60000)
-  .then(function(r){if(r.status===429){return r.json().then(function(){throw new Error('Too many requests. Please wait a few seconds and try again.')})}
-    if(!r.ok)throw new Error('The server could not process that message.');return r.json()});
+  .then(function(r){if(r.ok)return r.json();
+    var hi=lang==='hi',msg=r.status===429?(hi?'बहुत ज़्यादा अनुरोध। कुछ सेकंड रुककर फिर कोशिश करें।':'Too many requests. Please wait a few seconds and try again.')
+      :r.status===422?(hi?'कृपया पूरा संदेश चिपकाएँ (कम से कम 5 अक्षर, अधिकतम 1000)।':'Please paste the whole message (at least 5 characters, at most 1000).')
+      :r.status===503?(hi?'सर्वर अभी व्यस्त है। कुछ सेकंड बाद फिर कोशिश करें।':'The demo server is busy. Please try again in a few seconds.')
+      :(hi?'सर्वर इस संदेश को जाँच नहीं सका। फिर कोशिश करें।':'The server could not process that message. Please try again.');
+    throw new Error(msg)});
 }
 function fail(e){err(e&&e.name==='AbortError'?'The server took too long. Please try again.':(e&&e.message&&e.message!=='Failed to fetch'?e.message:'Could not reach the server. Check your connection and try again.'))}
 function run(){
-  if(btn.disabled)return;busy=true;btn.textContent='Analysing…';update();lastText=ta.value.trim();
+  if(btn.disabled)return;
+  if(ta.value.trim().length<5){err(lang==='hi'?'कृपया पूरा संदेश चिपकाएँ (कम से कम 5 अक्षर)।':'Please paste the whole message (at least 5 characters).');return}
+  busy=true;btn.textContent='Analysing…';update();lastText=ta.value.trim();
   call(lastText).then(show).catch(fail).finally(function(){busy=false;btn.textContent='Analyse message';update()});
 }
 res.querySelectorAll('.pg-lang button').forEach(function(b){b.addEventListener('click',function(){
