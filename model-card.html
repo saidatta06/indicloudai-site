@@ -33,12 +33,12 @@
 <dl><dt>Name</dt><dd>Antahpragna on-device classifier</dd>
 <dt>Architecture</dt><dd>Student model distilled from a 506 million parameter MuRIL teacher. The student has 55.4 million parameters.</dd>
 <dt>Training method</dt><dd>Knowledge distillation with temperature scaling and a combined KL-divergence and cross-entropy loss.</dd>
-<dt>Deployment format</dt><dd>ONNX with 32-bit float weights (about 222 MB), with NNAPI FP16 acceleration on supported Android devices.</dd>
+<dt>Deployment format</dt><dd>ONNX with 32-bit float weights (about 222 MB), run on the phone’s processor (CPU) with ONNX Runtime.</dd>
 <dt>Output</dt><dd>A probability for each of 43 classes: 31 scam types and 12 safe types (for example normal bank alerts, one-time-code messages and everyday chat). The risk level, the reasons and the advice shown to the user are built on top of these probabilities.</dd>
 <dt>Languages</dt><dd>English, Hinglish and 11 Indian languages: Hindi, Telugu, Tamil, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi, Odia and Urdu, including romanised text. Answers are available in English and Hindi.</dd>
 <dt>Versions</dt><dd>The Android app runs v12, released on 3 December 2026 (file <code>indiacloudai_student_v12.onnx</code>, 221,951,039 bytes). v12 is the earlier v10 retrained on short link-free scams and their genuine look-alikes in 12 languages, then averaged with v10 so that it keeps what v10 knew. The web playground runs the same v12 model on its server (since 7 December 2026). Its alert rules differ slightly from the app’s, so an answer there can differ from the app’s.</dd>
 <dt>Architecture</dt><dd>6-layer transformer, hidden size 256, 8 attention heads, 55.4 million parameters, cased WordPiece vocabulary of 197,285 tokens, 128-token input limit. Longer or padded messages are also checked in parts.</dd>
-<dt>Safeguards</dt><dd>Sentence-level scanning, text normalisation (invisible characters, look-alike letters, ALL CAPS), a fake-link check against about 150 official domains, plain-language answers with reasons and steps, per-type reliability statements, and a weekly review and release gate for every new model.</dd></dl></div></section>
+<dt>Safeguards</dt><dd>Sentence-level scanning, text normalisation (invisible characters, look-alike letters, ALL CAPS), a fake-link check against 169 official domains of 66 organisations, plain-language answers with reasons and steps, per-type reliability statements, and a release test that every new model must pass.</dd></dl></div></section>
 <section><div class="wrap"><h2 class="h">Intended use</h2>
 <div class="cols" style="counter-reset:none"><div><h3>In scope</h3><p>Helping individuals notice likely scam messages in SMS, messaging apps, links and UPI requests, so they can pause before they act.</p></div>
 <div><h3>Out of scope</h3><p>Legal or forensic decisions, enforcement against individuals, bulk surveillance of messages, or any use that removes human judgement.</p></div>
