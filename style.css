@@ -308,3 +308,21 @@ nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 #pg-fb-note[hidden],.pg-why[hidden],.pg-do[hidden],.pg-fb[hidden],.pg-focus[hidden],#pg-fb-thanks[hidden],#pg-fb-q[hidden]{display:none}
 
 .addr{display:block;white-space:pre-line;font-size:.9rem;opacity:.85;margin-top:.3rem}.addr[hidden]{display:none}
+
+/* download (Google Play early access) */
+.btn.gp{display:inline-flex;align-items:center;gap:.7rem;padding:.6rem 1.4rem .6rem 1.1rem;background:#0b1f24;color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn.gp .gpi{width:1.6rem;height:1.6rem;fill:var(--acc2)}
+.btn.gp span{display:flex;flex-direction:column;line-height:1.1;font-size:1.15rem;text-align:left}
+.btn.gp small{font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+.band .btn.gp,.hero .btn.gp{background:#0b1f24;color:#fff}
+section.dl{padding:2rem 0}
+.dlin{display:grid;grid-template-columns:1.4fr 1fr;gap:2.4rem;align-items:center;background:var(--glass);border:1px solid var(--gb);border-radius:2rem;padding:2.6rem 2.4rem;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.dlin h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin:.8rem 0 .6rem}
+.dls{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.7rem}
+.dls li{display:flex;gap:.8rem;align-items:baseline}
+.dls b{flex:none;width:1.8rem;height:1.8rem;border-radius:50%;display:inline-grid;place-items:center;background:var(--brand);color:var(--on);font-size:.9rem}
+.dln{font-size:.92rem;color:var(--muted);margin-top:1.2rem}
+.dlqr{display:flex;justify-content:center}
+.phone.mini{position:relative;width:15rem;transform:none}
+.verdict.ok .vi{background:var(--green)}
+@media (max-width:900px){.dlin{grid-template-columns:1fr;padding:2rem 1.4rem}.dlqr{display:none}}
