@@ -40,7 +40,7 @@
 <li><strong>Export to ONNX</strong><span>A portable format that runs the same model on Android phones and on our server.</span></li>
 <li><strong>Test before release</strong><span>Held-out test sets and 119 hand-written cases in 13 languages expose blind spots before users do.</span></li></ol></div></section>
 <section class="t"><div class="wrap"><h2 class="h">How testing shapes the model</h2>
-<p>Our pre-release suite found weak spots in tech-support, delivery and minority-language scam patterns, and a tendency to misclassify KYC scams. We also found false positives from system notifications and fixed them with a package-name whitelist. We publish this because honest evaluation is part of building a reliable domain model.</p></div></section>
+<p>Our pre-release suite found weak spots in tech-support, delivery and minority-language scam patterns, and a tendency to misclassify KYC scams. We also found false positives from system notifications and reduced them by checking only messaging and e-mail apps by default. We publish this because honest evaluation is part of building a reliable domain model.</p></div></section>
 <section><div class="wrap"><h2 class="h">Cloud architecture</h2>
 <p>Our models run on-device. Cloud is used for training, data preparation, evaluation and, as we add business customers, hosted APIs and dashboards. We design for any major provider by using containers and open model formats such as ONNX, and we deploy in Indian regions so data stays in the country.</p>
 <div class="scroll"><table><thead><tr><th scope="col">Workload</th><th scope="col">Purpose</th></tr></thead><tbody>
